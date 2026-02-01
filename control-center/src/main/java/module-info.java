@@ -1,2 +1,4 @@
 module control.center {
-    requires water.common;}
+    requires water.common;
+    requires floodlib;
+}
