@@ -56,7 +56,6 @@ public class EnvironmentRMI extends BaseComponent implements IEnvironment {
     // --- MAIN ---
     public static void main(String[] args) {
         try {
-            // Default name changed to English "Environment1" to match River's lookup
             String name = (args.length > 0) ? args[0] : "Environment1";
 
             ITailor tailor = BaseComponent.getTailorWithRetry("localhost", 1099);

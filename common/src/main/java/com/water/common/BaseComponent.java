@@ -12,7 +12,7 @@ public abstract class BaseComponent extends UnicastRemoteObject implements INami
     protected final String componentName;
 
     protected BaseComponent(String name) throws RemoteException {
-        super(); // Crucial: exports the RMI object
+        super();
         this.componentName = name;
     }
 

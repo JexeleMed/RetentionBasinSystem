@@ -14,14 +14,13 @@ public class RiverSectionRMI extends BaseComponent implements IRiverSection {
     private final RiverState state;
     private final RiverView view;
 
-    // Neighbor: Basin where we pour water (Downstream)
+    // Neighbor
     private IRetensionBasin downstreamBasin = null;
 
     public RiverSectionRMI(String name, int delay) throws RemoteException {
         super(name); // RMI registration and naming
         this.state = new RiverState(delay);
-        // Note: Ensure RiverView doesn't start a socket server!
-        this.view = new RiverView(0); // Port 0 (window title only)
+        this.view = new RiverView(0);
         this.view.setVisible(true);
 
         // Start simulation
@@ -40,14 +39,14 @@ public class RiverSectionRMI extends BaseComponent implements IRiverSection {
 
     @Override
     public void setRainfall(int rainfall) throws RemoteException {
-        // Rainfall (e.g., from Environment)
+        // Rainfall
         state.setRainfall(rainfall);
         System.out.println("[" + componentName + "] Raining: " + rainfall);
     }
 
     @Override
     public void assignRetensionBasin(IRetensionBasin irb) throws RemoteException {
-        // Configure river outlet (where water flows)
+        // Configure river outlet
         this.downstreamBasin = irb;
         String targetName = (irb != null) ? irb.getName() : "NONE";
         System.out.println("[" + componentName + "] Outlet set to: " + targetName);
@@ -68,7 +67,6 @@ public class RiverSectionRMI extends BaseComponent implements IRiverSection {
                 // 3. Forward water (RMI call)
                 if (downstreamBasin != null && waterOut > 0) {
                     try {
-                        // Key moment: River tells basin "I am pouring water into you"
                         downstreamBasin.setWaterInflow(waterOut, this);
                     } catch (RemoteException e) {
                         System.err.println("Error pouring water into basin: " + e.getMessage());
@@ -90,7 +88,7 @@ public class RiverSectionRMI extends BaseComponent implements IRiverSection {
             String myName = (args.length > 0) ? args[0] : "River1";
             String targetBasinName = (args.length > 1) ? args[1] : "Basin1";
 
-            // 1. Tailor (Wait for it to start - using BaseComponent helper)
+            // 1. Tailor
             ITailor tailor = BaseComponent.getTailorWithRetry("localhost", 1099);
 
             // 2. Start River
@@ -99,7 +97,6 @@ public class RiverSectionRMI extends BaseComponent implements IRiverSection {
             System.out.println(">>> RIVER READY: " + myName);
 
             // 3. Look for outlet (Basin) - RETRY LOOP
-            // Fixes "Race Condition" in Compound Run
             IRetensionBasin basin = null;
             System.out.println(">>> Looking for outlet: " + targetBasinName + "...");
 
@@ -121,7 +118,6 @@ public class RiverSectionRMI extends BaseComponent implements IRiverSection {
 
             // 4. (Optional) Register in Environment
             try {
-                // Assuming Environment will be named "Environment1" in the English version
                 IEnvironment env = (IEnvironment) tailor.getRemote("Environment1");
                 if (env != null) {
                     env.assignRiverSection(river);

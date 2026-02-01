@@ -51,7 +51,6 @@ public class ControlCenterRMI extends BaseComponent implements IControlCenter {
 
                             } else if (fill < 50) {
                                 // LOW/MEDIUM LEVEL: Close gates (0 m3/s) to accumulate water
-                                // Optimization: Only send command if discharge is not already 0
                                 if (basin.getWaterDischarge() != 0) {
                                     System.out.println("NORM (" + fill + "%) in " + basin.getName() + " -> Closing discharge (Accumulation)");
                                     basin.setWaterDischarge(0);
@@ -73,7 +72,6 @@ public class ControlCenterRMI extends BaseComponent implements IControlCenter {
     // --- MAIN ---
     public static void main(String[] args) {
         try {
-            // Default name changed to English "ControlCenter1"
             String name = (args.length > 0) ? args[0] : "ControlCenter1";
             ITailor tailor = BaseComponent.getTailorWithRetry("localhost", 1099);
 

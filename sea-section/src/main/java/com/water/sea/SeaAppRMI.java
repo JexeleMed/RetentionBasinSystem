@@ -9,7 +9,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.rmi.RemoteException;
 
-// Implements both interfaces to act as a universal sink (for Rivers or Basins).
 public class SeaAppRMI extends BaseComponent implements IRetensionBasin, IRiverSection {
 
     private long totalWaterReceived = 0;
@@ -34,7 +33,6 @@ public class SeaAppRMI extends BaseComponent implements IRetensionBasin, IRiverS
     // =========================================================
     @Override
     public void setRealDischarge(int realDischarge) throws RemoteException {
-        // No source reference in parameter, but we know it's a discharge
         acceptWater(realDischarge, "Discharge from Basin");
     }
 

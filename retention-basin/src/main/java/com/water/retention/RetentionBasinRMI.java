@@ -103,7 +103,6 @@ public class RetentionBasinRMI extends BaseComponent implements IRetensionBasin 
             String myName = (args.length > 0) ? args[0] : "Basin1";
 
             // Arg 1: Output Name (e.g., "Sea" or "LowlandRiver")
-            // Defaulting to "Sea" for direct connection scenario
             String outflowName = (args.length > 1) ? args[1] : "Sea";
 
             // 1. Connect to Tailor
@@ -116,7 +115,6 @@ public class RetentionBasinRMI extends BaseComponent implements IRetensionBasin 
 
             // 3. Find Control Center
             try {
-                // Assuming Control Center will be named "ControlCenter1" in English version
                 IControlCenter cc = (IControlCenter) tailor.getRemote("ControlCenter1");
                 if (cc != null) {
                     cc.assignRetensionBasin(basin);
@@ -130,7 +128,6 @@ public class RetentionBasinRMI extends BaseComponent implements IRetensionBasin 
 
             while (outflow == null) {
                 try {
-                    // Fetch object (Sea implements IRiverSection, so this works)
                     outflow = (IRiverSection) tailor.getRemote(outflowName);
 
                     if (outflow != null) {

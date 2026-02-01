@@ -1,3 +1,0 @@
-Copied code from previous project.
-TODO:
-Change TCP/IP based communication to RMI.
