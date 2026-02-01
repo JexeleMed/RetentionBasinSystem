@@ -12,30 +12,31 @@ public abstract class BaseComponent extends UnicastRemoteObject implements INami
     protected final String componentName;
 
     protected BaseComponent(String name) throws RemoteException {
-        super(); // To kluczowe: eksportuje obiekt RMI
+        super(); // Crucial: exports the RMI object
         this.componentName = name;
     }
-    // W klasie BaseComponent.java (lub nowej RMIHelper.java)
+
+    // Static helper to find Tailor with retry mechanism
     public static ITailor getTailorWithRetry(String host, int port) {
         Registry registry = null;
         ITailor tailor = null;
 
-        System.out.println(">>> Szukam Krawca na " + host + ":" + port + "...");
+        System.out.println(">>> Looking for Tailor at " + host + ":" + port + "...");
 
-        // Pętla nieskończona (aż znajdzie)
+        // Infinite loop (retry until found)
         while (tailor == null) {
             try {
-                // 1. Próbujemy pobrać rejestr
+                // 1. Try to get registry
                 registry = LocateRegistry.getRegistry(host, port);
 
-                // 2. Próbujemy pobrać Krawca
+                // 2. Try to lookup Tailor
                 tailor = (ITailor) registry.lookup("Tailor");
 
-                System.out.println(">>> SUKCES! Połączono z Krawcem.");
+                System.out.println(">>> SUCCESS! Connected to Tailor.");
 
             } catch (Exception e) {
-                // Jeśli się nie uda, czekamy 1 sekundę i próbujemy znowu
-                System.out.println("... Krawiec nie odpowiada. Ponawiam za 1s ...");
+                // On failure, wait 1 second and retry
+                System.out.println("... Tailor not responding. Retrying in 1s ...");
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException ex) {
@@ -46,8 +47,7 @@ public abstract class BaseComponent extends UnicastRemoteObject implements INami
         return tailor;
     }
 
-
-    // Ta metoda spełnia wymóg interfejsu INaming
+    // Fulfills INaming interface requirement
     @Override
     public String getName() throws RemoteException {
         return componentName;

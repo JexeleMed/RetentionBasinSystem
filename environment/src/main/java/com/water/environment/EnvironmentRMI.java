@@ -40,7 +40,7 @@ public class EnvironmentRMI extends BaseComponent implements IEnvironment {
                         if (random.nextInt(10) > 7) { // 20% chance of rain
                             int rain = random.nextInt(50) + 10;
                             try {
-                                System.out.println("🌧️ Rain " + rain + " on " + river.getName());
+                                System.out.println("Rain " + rain + " on " + river.getName());
                                 river.setRainfall(rain);
                             } catch (RemoteException e) {
                                 System.err.println("Weather error for river.");
