@@ -116,7 +116,7 @@ public class RiverSectionRMI extends BaseComponent implements IRiverSection {
                 }
             }
 
-            // 4. (Optional) Register in Environment
+            // 4. Register in Environment
             try {
                 IEnvironment env = (IEnvironment) tailor.getRemote("Environment1");
                 if (env != null) {
